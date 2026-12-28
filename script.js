@@ -61,3 +61,72 @@ if ("IntersectionObserver" in window && sections.length) {
   );
   sections.forEach((s) => observer.observe(s));
 }
+
+/* ========================================
+   BAGIAN KONTAK: STATUS BUKA / TUTUP
+   Jam layanan dihitung dengan waktu WIB,
+   sehingga hasilnya sama untuk pengunjung di zona waktu mana pun.
+======================================== */
+
+/* Pengaturan jam layanan (berlaku setiap hari). Ubah angka di sini jika jam berubah. */
+const JAM_BUKA = 8;
+const JAM_TUTUP = 17;
+const ZONA_WAKTU = "Asia/Jakarta";
+
+const statusBuka = document.getElementById("statusBuka");
+
+/* Ambil hari dan waktu saat ini menurut WIB */
+function bacaWaktuWib() {
+    const bagian = new Intl.DateTimeFormat("en-US", {
+        timeZone: ZONA_WAKTU,
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    const ambil = (jenis) => bagian.find((b) => b.type === jenis).value;
+
+    const urutanHari = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+    return {
+        hari: urutanHari[ambil("weekday")],
+        menit: parseInt(ambil("hour"), 10) * 60 + parseInt(ambil("minute"), 10)
+    };
+}
+
+/* Tulis jam bulat menjadi teks, misalnya 8 menjadi "08.00" */
+function formatJam(jam) {
+    return String(jam).padStart(2, "0") + ".00";
+}
+
+/* Perbarui label Buka/Tutup dan sorot baris hari ini */
+function perbaruiStatusBuka() {
+    if (!statusBuka) {
+        return;
+    }
+
+    const { hari, menit } = bacaWaktuWib();
+    const sedangBuka = menit >= JAM_BUKA * 60 && menit < JAM_TUTUP * 60;
+
+    statusBuka.hidden = false;
+    statusBuka.classList.toggle("is-open", sedangBuka);
+    statusBuka.classList.toggle("is-closed", !sedangBuka);
+
+    if (sedangBuka) {
+        statusBuka.textContent = "Buka sekarang · tutup " + formatJam(JAM_TUTUP);
+    } else if (menit < JAM_BUKA * 60) {
+        statusBuka.textContent = "Tutup · buka hari ini " + formatJam(JAM_BUKA);
+    } else {
+        statusBuka.textContent = "Tutup · buka besok " + formatJam(JAM_BUKA);
+    }
+
+    document.querySelectorAll(".hours-list li").forEach((baris) => {
+        baris.classList.toggle("today", Number(baris.dataset.hari) === hari);
+    });
+}
+
+perbaruiStatusBuka();
+
+/* Periksa ulang setiap menit agar label tetap akurat */
+setInterval(perbaruiStatusBuka, 60000);
