@@ -1927,9 +1927,322 @@ h2 {
     }
 }
 
+/* ========================================
+   7F. BAGIAN KONTAK (PETA DAN JAM LAYANAN)
+   Dibuat ringkas agar muat dalam satu layar
+======================================== */
+
+.contact {
+    padding: clamp(32px, 4.5vw, 52px) 0;
+
+    background: #fff;
+}
+
+/* Judul bagian dibuat lebih kecil dan rapat */
+
+.contact .section-head {
+    max-width: 760px;
+    margin-bottom: 22px;
+}
+
+.contact .section-head .eyebrow {
+    margin-bottom: 6px;
+}
+
+.contact .section-head h2 {
+    margin-bottom: 10px;
+
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+}
+
+.section-head .contact-intro {
+    margin-top: 10px;
+
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+/* Dua kolom: info di kiri, peta di kanan (setinggi kolom kiri) */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(20px, 3vw, 36px);
+    align-items: stretch;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Kartu putih (dipakai untuk kontak dan jam layanan) */
+
+.contact-card,
+.hours-card {
+    padding: 16px 20px;
+
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.05);
+}
+
+
+/* ---------- Kartu kontak ---------- */
+
+.contact-list {
+    display: grid;
+    gap: 14px;
+
+    list-style: none;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.contact-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+
+    width: 38px;
+    height: 38px;
+
+    color: var(--green-dark);
+    background: var(--tint-strong);
+    border-radius: 10px;
+}
+
+.contact-icon svg {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.contact-label {
+    display: block;
+
+    color: #6b7280;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.contact-value {
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.contact-value a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+
+/* ---------- Kartu jam layanan ---------- */
+
+.hours-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 10px;
+}
+
+.hours-head h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.hours-head h3 svg {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Label Buka / Tutup (diisi oleh script.js) */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 4px 11px;
+
+    border-radius: 999px;
+
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.status::before {
+    width: 8px;
+    height: 8px;
+
+    background: currentColor;
+    border-radius: 50%;
+
+    content: "";
+}
+
+.status[hidden] {
+    display: none;
+}
+
+.status.is-open {
+    color: #0a7a3f;
+    background: #e3f4e8;
+}
+
+.status.is-closed {
+    color: #b42318;
+    background: #fdeceb;
+}
+
+/* Tujuh kotak hari dalam satu baris */
+
+.hours-list {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+
+    list-style: none;
+}
+
+.hours-list li {
+    padding: 7px 0;
+
+    color: var(--text);
+    background: var(--tint);
+    border-radius: 8px;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Kotak hari ini (diberi oleh script.js) */
+
+.hours-list li.today {
+    color: #fff;
+    background: var(--green-dark);
+}
+
+.hours-note {
+    margin-top: 10px;
+
+    color: var(--text);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+
+/* ---------- Tombol aksi ---------- */
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contact-actions .btn {
+    padding: 11px 22px;
+
+    font-size: 0.88rem;
+}
+
+
+/* ---------- Peta ---------- */
+
+.contact-map {
+    position: relative;
+
+    min-height: 340px;
+    overflow: hidden;
+
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.05);
+}
+
+.contact-map iframe {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+}
+
+
+/* ---------- Responsif bagian Kontak ---------- */
+
+/* Laptop berlayar rendah: dirapatkan lagi */
+
+@media (min-width: 901px) and (max-height: 760px) {
+    .contact {
+        padding: 28px 0;
+    }
+
+    .contact .section-head {
+        margin-bottom: 16px;
+    }
+
+    .contact-map {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-map {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 560px) {
+    .contact-card,
+    .hours-card {
+        padding: 14px 16px;
+    }
+
+    .contact-actions .btn {
+        flex: 1 1 100%;
+    }
+}
 
 /* ========================================
-   7F. BAGIAN KONTAK (FOOTER)
+   7G. BAGIAN KONTAK (FOOTER)
 ======================================== */
 
 .footer {
@@ -2333,5 +2646,466 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+}
+
+
+/* ========================================
+   15. PENYEMPURNAAN TAMPILAN HP
+   Bagian ini diletakkan paling bawah agar
+   menimpa aturan sebelumnya di layar kecil.
+======================================== */
+
+@media (max-width: 640px) {
+
+    /* ---------- Dasar: lebar, jarak, dan sentuhan ---------- */
+
+    body {
+        overflow-x: clip;
+
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .section {
+        padding: 44px 0;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .section-head {
+        margin-bottom: 28px;
+    }
+
+    /* Area sentuh minimal 44px agar mudah ditekan jari */
+
+    .icon-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+
+        width: 44px;
+        height: 44px;
+        padding: 0;
+    }
+
+    .nav-links a {
+        padding: 14px 0;
+
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-links a:last-child {
+        border-bottom: 0;
+    }
+
+
+
+        /* ---------- Hero: judul penuh di atas, teks dan foto berdampingan di bawahnya ---------- */
+
+    .hero {
+        /* Lebar kotak foto (kolom teks menyesuaikan otomatis) */
+        --photo-w: clamp(130px, 38vw, 190px);
+
+        /* Perbesaran sosok di dalam kotak foto (1 = ukuran asli) */
+        --photo-zoom: 1.3;
+
+        /* Membatalkan susunan atas-bawah dari bagian 12 */
+        flex-direction: row;
+        align-items: center;
+
+        min-height: 0;
+
+        /* Lapisan putih tipis dari atas (agar judul jelas) dan dari kiri
+           (agar paragraf jelas). Sisi kanan bawah dibiarkan terang
+           agar pemandangannya terlihat seperti di desktop. */
+        background:
+            linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.6) 0%,
+                rgba(255, 255, 255, 0.2) 45%,
+                rgba(255, 255, 255, 0) 70%
+            ),
+            linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.7) 0%,
+                rgba(255, 255, 255, 0.38) 55%,
+                rgba(255, 255, 255, 0) 100%
+            ),
+            url("images/home.jpg") center 70% / cover no-repeat,
+            linear-gradient(
+                180deg,
+                #bfe0f5 0%,
+                #e9f3d8 45%,
+                #6fb04a 100%
+            );
+    }
+
+    .hero .container {
+        order: 0;
+        padding: 28px 0 24px;
+    }
+
+    /* Label dan judul memakai lebar penuh */
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .eyebrow {
+        margin-bottom: 10px;
+
+        font-size: 0.7rem;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+
+        font-size: clamp(1.5rem, 7.6vw, 2.2rem);
+    }
+
+    /* Paragraf dan tombol hanya memakai lebar di sisi kiri foto */
+
+    .lead,
+    .cta {
+        max-width: calc(100% - var(--photo-w) - 10px);
+    }
+
+    .lead {
+        margin-bottom: 16px;
+
+        font-size: 0.8rem;
+        line-height: 1.55;
+    }
+
+    /* Tombol kecil, tersusun ke bawah, dan sama lebar */
+
+    .cta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .cta .btn {
+        gap: 5px;
+
+        width: 100%;
+        padding: 10px 12px;
+
+        font-size: 0.74rem;
+    }
+
+    .cta .btn svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    /* Foto menempel di kanan bawah hero.
+       Sosok diperbesar dari dasar foto, sehingga dasarnya tetap rata
+       dengan tepi bawah hero dan kolom teks tidak ikut bergeser. */
+
+    .hero-visual {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        order: 0;
+
+        width: var(--photo-w);
+        margin: 0;
+    }
+
+    .hero-photo {
+        filter: none;
+
+        transform: scale(var(--photo-zoom));
+        transform-origin: center bottom;
+    }
+
+    /* Tulisan tangan tepat di atas kepala, di atas kotak foto yang diperbesar */
+
+    .script-note {
+        display: block;
+
+        right: 2%;
+        bottom: calc(100% + 36px);
+
+        font-size: 1.35rem;
+    }
+
+
+        /* ---------- Tentang ---------- */
+
+    /* Strip keunggulan: dua kolom dan lebih ringkas */
+
+    .about-features {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 10px;
+
+        margin-bottom: 28px;
+        padding: 14px;
+
+        border-radius: 16px;
+    }
+
+    .feature {
+        gap: 8px;
+    }
+
+    .feature-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .feature-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .feature-text strong {
+        font-size: 0.8rem;
+        line-height: 1.25;
+    }
+
+    .feature-text span {
+        font-size: 0.68rem;
+        line-height: 1.4;
+    }
+
+    /* Teks dan foto */
+
+    .about-grid {
+        gap: 24px;
+    }
+
+    .about-body h1 {
+        font-size: 1.45rem;
+    }
+
+    .about-divider {
+        margin-bottom: 14px;
+    }
+
+    .about-text {
+        margin-bottom: 20px;
+
+        font-size: 0.88rem;
+        line-height: 1.65;
+    }
+
+    .about-body .btn {
+        padding: 11px 22px;
+
+        font-size: 0.85rem;
+    }
+
+    .about-media {
+        aspect-ratio: 16 / 10;
+    }
+
+    /* ---------- Layanan ---------- */
+
+    .services-grid {
+        gap: 16px;
+    }
+
+    .service-card {
+        --photo-h: 180px;
+    }
+
+
+    /* ---------- Kategori sapi: geser ke samping ---------- */
+
+    .category-grid {
+        display: flex;
+        gap: 10px;
+
+        margin-inline: -20px;
+        padding: 2px 20px 8px;
+
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    .category-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-card {
+        flex: 0 0 96px;
+
+        scroll-snap-align: start;
+    }
+
+
+    /* ---------- Banner ---------- */
+
+    .promo {
+        min-height: 0;
+        padding: 22px 20px;
+    }
+
+    .promo-text,
+    .promo--side .promo-text {
+        max-width: 100%;
+    }
+
+    .promo h3 {
+        font-size: 1.5rem;
+    }
+
+    .promo-badge {
+        width: 58px;
+        height: 58px;
+    }
+
+    /* Banner utama: foto menjadi latar yang samar di sisi kanan */
+
+    .promo--main .promo-photo {
+        width: 70%;
+        opacity: 0.22;
+    }
+
+    /* Banner samping: tanpa foto supaya teks jelas terbaca */
+
+    .promo--side .promo-photo {
+        display: none;
+    }
+
+
+    /* ---------- Kartu sapi pilihan ---------- */
+
+    .product-grid {
+        gap: 10px;
+    }
+
+    .product-card {
+        padding: 10px;
+    }
+
+    .product-badge {
+        top: 10px;
+        left: 10px;
+
+        font-size: 0.64rem;
+    }
+
+    .product-card h3 {
+        font-size: 0.88rem;
+    }
+
+    .product-meta {
+        font-size: 0.74rem;
+    }
+
+    /* Harga tidak boleh patah menjadi dua baris */
+
+    .product-price {
+        font-size: clamp(0.8rem, 3.9vw, 0.95rem);
+        white-space: nowrap;
+    }
+
+    .product-btn {
+        min-height: 40px;
+        padding: 9px 8px;
+
+        font-size: 0.78rem;
+    }
+
+
+    /* ---------- Edukasi ---------- */
+
+    .edu-head {
+        gap: 14px;
+    }
+
+    .edu-title {
+        font-size: 1.5rem;
+    }
+
+    /* Huruf 16px mencegah layar HP memperbesar sendiri saat kolom cari diketik */
+
+    .edu-search input {
+        height: 48px;
+
+        font-size: 1rem;
+    }
+
+    .edu-tabs-wrap {
+        padding: 10px;
+    }
+
+    /* Di HP tab digeser dengan jari, jadi tombol panah disembunyikan */
+
+    .edu-arrow {
+        display: none;
+    }
+
+    .edu-tab {
+        padding: 10px 18px;
+    }
+
+    .course-card {
+        padding: 12px;
+    }
+
+
+    /* ---------- Kontak ---------- */
+
+    .contact-map {
+        min-height: 280px;
+    }
+
+
+    /* ---------- Footer: dua kolom agar tidak terlalu panjang ---------- */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    /* Kolom "Hubungi Kami" lebar penuh dan dipindah ke urutan terakhir */
+
+    .footer-grid > :nth-child(5) {
+        grid-column: 1 / -1;
+        order: 1;
+    }
+
+    .footer-col ul {
+        gap: 6px;
+    }
+
+    .footer-col a {
+        display: inline-block;
+
+        padding: 3px 0;
+    }
+
+    .footer-contact li a {
+        display: inline;
+
+        padding: 0;
+    }
+
+    /* Tombol WhatsApp memenuhi lebar kolom setengah layar */
+
+    .footer-wa {
+        width: 100%;
+        padding-inline: 10px;
+
+        font-size: 0.8rem;
     }
 }
